@@ -31,10 +31,34 @@ function count(el){
  requestAnimationFrame(run);
 }
 const LIST='.stats .card,.quick button,.sec>h3,.sec .card,.sec .station,.sec .shotc,.sec>.stack>*,.per,.seg,.chips button,.roles button,.login .field,.login .btns,.art,.intro h2,.intro p';
-let seen={};
+let seen={},news,shown='',bubbles=0;
+const show=(e,i)=>{e.style.setProperty('--i',Math.min(i,11));e.classList.remove('sr');e.classList.add('rv');e.addEventListener('animationend',x=>{if(x.target===e)e.classList.remove('rv')})};
+function reveal(v,sel){
+ let i=0;const edge=v.getBoundingClientRect().bottom-30;
+ all(sel,v).forEach(e=>{if(e.parentElement.closest('.rv,.sr'))return;if(!calm&&e.getBoundingClientRect().top>edge)e.classList.add('sr');else show(e,i++)});
+}
+function sweep(v){let n=0;const edge=v.getBoundingClientRect().bottom-30;all('.sr',v).forEach(e=>{if(e.getBoundingClientRect().top<=edge)show(e,n++)})}
+function words(){
+ const h=$('.intro h2');if(h&&!h.querySelector('.w1'))h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w1" style="--i:${i}">${w}</span>`).join(' ');
+ const s=$('.stack>span[style]');if(s&&/^★+$/.test(s.textContent))s.innerHTML=[...s.textContent].map((c,i)=>`<i class="tw" style="--i:${i}">${c}</i>`).join('');
+}
+function slide(){
+ const h=S.role==='guest'&&S.tab==='home'?$('#view .hs'):null;
+ if(h===news?.el)return;
+ clearInterval(news?.t);news=null;if(!h||calm)return;
+ news={el:h,t:setInterval(()=>{const max=h.scrollWidth-h.clientWidth,at=Math.abs(h.scrollLeft);h.scrollTo({left:at>=max-8?0:-(at+240),behavior:'smooth'})},3200)};
+ h.addEventListener('pointerdown',()=>clearInterval(news.t),{once:true});
+}
+function sheetFx(){
+ const s=$('.sheet');if(!s){shown='';bubbles=0;return}
+ const key=JSON.stringify([S.sheet?.t,S.sheet?.id,S.sheet?.n]),n=all('.bubble',s).length;
+ if(key!==shown)s.classList.add('fresh');else{s.classList.add('still');if(n>bubbles)all('.bubble',s).at(-1).classList.add('sent')}
+ shown=key;bubbles=n;
+}
 function juice(){
  const v=$('#view'),page=v.firstElementChild;if(!page)return;
- decorate();
+ decorate();sheetFx();words();
+ v.dataset.scr=S.phase==='app'?S.role+'-'+S.tab:S.phase;
  const screen=[S.phase,S.slide,S.role,S.tab,S.grp,S.scr].join(),content=[S.view,S.week,S.kid,S.klass,S.stage,S.cat].join();
  const moved=screen!==seen.screen,changed=moved||content!==seen.content;
  if(changed){
@@ -44,9 +68,10 @@ function juice(){
    const cls=depth>seen.depth?'go-fwd':depth<seen.depth?'go-bwd':seen.role===S.role&&from>=0&&to>=0&&from!==to?(to>from?'go-fwd':'go-bwd'):'go-up';
    if(page.matches('div'))page.classList.add(cls);
   }
-  let i=0;all(moved?LIST:'.sec .card,.sec .shotc,.sec>.stack>*,.per',v).forEach(e=>{if(e.parentElement.closest('.rv'))return;e.style.setProperty('--i',Math.min(i++,11));e.classList.add('rv');e.addEventListener('animationend',x=>{if(x.target===e)e.classList.remove('rv')})});
+  reveal(v,moved?LIST:'.sec .card,.sec .shotc,.sec>.stack>*,.per');
   all('.stats b',v).forEach(count);
  }
+ slide();
  seen={screen,content,tab:S.tab,role:S.role,depth:(S.grp?1:0)+(S.scr?1:0)};
 }
 function paintNav(){
@@ -90,3 +115,18 @@ toast=t=>{say(t);$('.toast').insertAdjacentHTML('afterbegin',ic('tick'))};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.card.tap,.chips button,.seg button,.roles button,.opt,.loginb,.station,.shotc,.fab');if(!b||calm)return;const r=b.getBoundingClientRect(),z=r.width/b.offsetWidth||1,s=document.createElement('span');s.className='rip';s.style.left=(e.clientX-r.left)/z+'px';s.style.top=(e.clientY-r.top)/z+'px';b.append(s);setTimeout(()=>s.remove(),650);navigator.vibrate?.(8)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.closest('nav,.sheet'))return;const q=`[data-a="${b.dataset.a}"]`+(b.dataset.v?`[data-v="${b.dataset.v}"]`:'');queueMicrotask(()=>$('.phone '+q)?.classList.add('bop'))});
 $('#view').addEventListener('scroll',e=>{const y=e.target.scrollTop,f=$('.fab');if(f)f.classList.toggle('mini',y>40);all('.hero i').forEach((c,i)=>c.style.translate=`0 ${y*(.12+i*.1)}px`);const img=$('.cover>img');if(img)img.style.translate=`0 ${y*.35}px`},{passive:true});
+['ok','no'].forEach(k=>{const o=ACT[k];if(!o)return;ACT[k]=(v,b)=>{const card=b?.closest('.card');if(!card||calm)return o(v,b);card.animate([{transform:'none',opacity:1},{transform:`translateX(${k==='ok'?-110:110}%) rotate(${k==='ok'?-8:8}deg)`,opacity:0}],{duration:340,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'});setTimeout(()=>{o(v,b);render()},330);return false}});
+let typing;
+function type(){
+ const i=$('.login .field input, .page .field input');if(!i||calm)return;
+ const full=i.value;let n=0;clearInterval(typing);i.value='';
+ typing=setInterval(()=>{i.value=full.slice(0,++n);if(n>=full.length)clearInterval(typing)},45);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||calm)return;const a=b.dataset.a;
+ if(a==='pick'||a==='side'||a==='signin')setTimeout(type,30);
+ if(a==='photo'){const from=b.getBoundingClientRect();setTimeout(()=>{const img=$('.bigshot'),s=$('.sheet');if(!img)return;s.style.animation='fade .3s both';const go=()=>{const to=img.getBoundingClientRect();if(!to.width||!to.height)return;img.animate([{transformOrigin:'0 0',transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})};img.complete?go():img.onload=go},0)}
+},true);
+document.addEventListener('input',e=>{const f=e.target.closest('.field');if(f)f.classList.toggle('filled',!!e.target.value)});
+document.addEventListener('change',e=>{const f=e.target.closest('.field');if(f)f.classList.toggle('filled',!!e.target.value)});
+$('#view').addEventListener('scroll',e=>sweep(e.target),{passive:true});
+$('#view').addEventListener('scroll',e=>{const h=e.target.clientHeight,top=e.target.getBoundingClientRect().top;all('.station img',e.target).forEach(i=>{const r=i.parentElement.getBoundingClientRect();i.style.translate=`0 ${((r.top-top)/h-.5)*-22}px`})},{passive:true});
