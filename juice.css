@@ -123,3 +123,59 @@ details[open]>small{animation:rise .4s var(--e) both}
 @property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes spin{to{--spin:360deg}}
 .btn:not(:disabled)::before,.loginb::before,.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--spin),#C0D14A,#B3E3ED,#fff,#775591,#C0D14A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 2.4s linear infinite;pointer-events:none}
+@keyframes morph{0%,100%{border-radius:50%}33%{border-radius:63% 37% 46% 54%/55% 46% 54% 45%}66%{border-radius:40% 60% 62% 38%/44% 62% 38% 56%}}
+@keyframes drift{50%{translate:36px -48px;rotate:40deg}}
+@keyframes float{50%{translate:0 -5px}}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes tide{50%{border-radius:0 0 50% 50%/0 0 22px 54px}}
+@keyframes squish{0%,100%{border-radius:16px}50%{border-radius:50%}}
+@keyframes blob{0%,100%{border-radius:99px}33%{border-radius:22px 12px 20px 14px}66%{border-radius:12px 22px 14px 20px}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px rgba(192,209,74,.55)}33%{box-shadow:0 0 0 4px rgba(179,227,237,.9)}66%{box-shadow:0 0 0 4px rgba(119,85,145,.4)}}
+
+.phone::before,.phone::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%}
+.phone::before{width:270px;height:270px;left:-110px;top:36%;background:var(--sky);opacity:.35;animation:morph 11s ease-in-out infinite,drift 13s ease-in-out infinite}
+.phone::after{width:230px;height:230px;right:-90px;bottom:8%;background:var(--lime);opacity:.2;animation:morph 9s -3s ease-in-out infinite,drift 15s -5s ease-in-out infinite reverse}
+.view{position:relative;z-index:1}
+nav,.fab{z-index:3}
+
+.card,.station,.shotc,.seg,.top .av,.top .mk,.quick .pic{position:relative}
+.top .av,.top .mk{position:relative}
+.card{border-color:transparent;box-shadow:0 12px 24px -20px rgba(54,42,69,.55)}
+.card::before,.station::before,.shotc::before,.seg::before,.roles button[aria-pressed=true]::before,.chips button[aria-pressed=true]::before,.win>div::before,.toast::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:2px;background:conic-gradient(from var(--spin),#C0D14A,#B3E3ED,#775591,#C0D14A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card.tap::before,.stats .card::before,.news::before,.station::before,.shotc::before,.per.now .card::before,.seg::before,.roles button[aria-pressed=true]::before,.chips button[aria-pressed=true]::before,.win>div::before{animation:spin 4s linear infinite}
+.win>div{position:relative}
+
+.top .av::before,.top .mk::before,.quick .pic::before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:3px;background:conic-gradient(from var(--spin),#C0D14A,#B3E3ED,#fff,#775591,#C0D14A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 2.8s linear infinite;pointer-events:none}
+.top .mk::before{border-radius:18px}
+.quick .pic img{display:block}
+
+.hero,.cover{animation:tide 8s ease-in-out infinite}
+.hero i{animation:ball .8s var(--spring) both,bob 7s .8s ease-in-out infinite,morph 8s ease-in-out infinite}
+.art i,.collage i{animation:bob 6s ease-in-out infinite,morph 7s ease-in-out infinite}
+.collage img{animation:bob 6s ease-in-out infinite,morph 9s ease-in-out infinite}
+.art img{animation:morph 8s ease-in-out infinite}
+.orbit i{animation:fly 1s var(--e) both,bob 4s 1s ease-in-out infinite,morph 6s ease-in-out infinite}
+
+.station{border-radius:36px 14px 36px 14px}
+.hs .shotc{border-radius:76px 76px 22px 22px}
+.grid2 .shotc:nth-child(odd){border-radius:42px 14px}
+.grid2 .shotc:nth-child(even){border-radius:14px 42px}
+.news img,.shot{border-radius:30px 10px}
+.bubble{border-radius:20px 20px 20px 5px}.bubble.me{border-radius:20px 20px 5px 20px}
+
+.sec>h3::after,.bar:not(.back) h2::after,.intro h2::after,.login h2::after{content:"";display:block;width:46px;height:5px;border-radius:5px;margin-top:3px;background:linear-gradient(90deg,#C0D14A,#B3E3ED,#775591,#C0D14A);background-size:200% 100%;animation:flow 2s linear infinite}
+.intro h2::after,.login h2::after{margin-inline:auto}
+.grab,.prog i,.load i{background:linear-gradient(90deg,#C0D14A,#B3E3ED,#775591,#C0D14A);background-size:200% 100%}
+.grab{width:64px;animation:flow 2s linear infinite}
+.prog i{animation:grow 1.2s var(--e) both,flow 2s linear infinite}
+.load i{animation:grow 2.4s linear both,flow 1.2s linear infinite}
+
+.stats .card{animation:float 4s ease-in-out infinite}
+.stats .card:nth-child(2){animation-delay:-1.3s}.stats .card:nth-child(3){animation-delay:-2.6s}
+.tile{animation:squish 6s ease-in-out infinite}
+nav button[aria-current] .p{animation:jelly .55s var(--e),blob 5s .55s ease-in-out infinite}
+.field :focus{animation:glow 2.4s linear infinite}
+.dots i.on{background:linear-gradient(90deg,#C0D14A,#775591,#C0D14A);background-size:200% 100%;animation:flow 1.6s linear infinite}
+.chip.pending{animation:float 2.2s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
