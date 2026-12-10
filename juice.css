@@ -120,3 +120,6 @@ details[open]>small{animation:rise .4s var(--e) both}
 .login .btns:last-child{margin-top:10px}
 .page>.seg{margin:14px 24px 0}.page>.seg button{min-height:46px;font-size:14px}.page>.seg button[aria-pressed=true]{background:var(--pd);color:#fff}
 .intro .skip{display:inline-flex;align-items:center;gap:6px}.intro .skip svg.ic{width:18px;height:18px}
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--spin:360deg}}
+.btn:not(:disabled)::before,.loginb::before,.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--spin),#C0D14A,#B3E3ED,#fff,#775591,#C0D14A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 2.4s linear infinite;pointer-events:none}
