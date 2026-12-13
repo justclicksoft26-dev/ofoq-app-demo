@@ -125,6 +125,8 @@ summary{cursor:pointer;font-size:13.5px}details small{margin-top:8px}
 .field.sw{display:flex;justify-content:space-between;align-items:center}.field.sw span{margin:0}.field.sw input{width:22px;height:22px;accent-color:var(--p)}
 .bigshot{width:100%;border-radius:18px;margin-top:10px;display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+small.no{display:block;color:var(--no);font-weight:800;margin-top:4px}[data-scr^="admin"] .card small,.sheet .card small{display:block}[data-scr^="admin"] .card .btns .btn,.sheet .card .btns .btn{flex:1 1 30%}
+@media print{nav,#fabbox,.toast,.btns,.chips,.bar button,.field{display:none!important}.phone,#view{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;width:auto!important;transform:none!important;box-shadow:none!important}}
 </style>
 <link rel="stylesheet" href="juice.css">
 </head>
@@ -254,6 +256,7 @@ const ACT={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const sh=$('.sheet'),y=sh?sh.scrollTop:0,had=S.sheet;if(ACT[b.dataset.a](b.dataset.v,b)===false)return;render();const n=$('.sheet');if(n&&had&&had===S.sheet){n.style.animation=$('.scrim').style.animation='none';n.scrollTop=y}});
 </script>
 <script src="data.js"></script>
+<script src="rules.js"></script>
 <script src="school.js"></script>
 <script src="admin.js"></script>
 <script src="juice.js"></script>
