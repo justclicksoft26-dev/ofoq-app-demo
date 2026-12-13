@@ -36,40 +36,4 @@ function guest(){
  +sec('طلب التقديم',`<form class="card" id="apply" onsubmit="return false">${[['اسم ولي الأمر','text'],['رقم الجوال','tel'],['البريد الإلكتروني','email'],['اسم الطالب','text']].map(f=>`<label class="field"><span>${f[0]}</span><input type="${f[1]}" required></label>`).join('')}<label class="field"><span>المرحلة</span><select required><option value="">اختر</option>${STAGES.map(s=>`<option>${s[0]}</option>`).join('')}</select></label><label class="field"><span>موعد الزيارة المفضل</span><input type="date" required></label><label class="field"><span>ملاحظات</span><textarea rows="3"></textarea></label><div class="btns"><button class="btn" type="button" data-a="send">أرسل الطلب</button></div></form>`);
  return title('تواصل معنا')+`<section class="sec stack" style="padding-top:0">${[['فرع الورود','شمال الرياض، حي الورود','https://maps.app.goo.gl/n3yNWAUH3H7KvwXQ6'],['فرع ظهرة لبن','الرياض، حي ظهرة لبن','https://maps.app.goo.gl/nCHHfG5xqNXAVVDp6']].map(b=>`<a class="card row link" href="${b[2]}" target="_blank" rel="noopener"><span class="tile">${ic('pin')}</span><div class="grow"><b>${b[0]}</b><small>${b[1]}</small></div><span class="chip">الخريطة</span></a>`).join('')}<a class="card row link" href="tel:920015440"><span class="tile l">${ic('phone')}</span><div class="grow"><b dir="ltr" style="text-align:right">920015440</b></div></a><a class="card row link" href="mailto:Info@horizon.sch.sa"><span class="tile s">${ic('mail')}</span><div class="grow"><b dir="ltr" style="text-align:right">Info@horizon.sch.sa</b></div></a><div class="card"><b style="display:block">مواعيد العمل</b>${[['الأحد – الخميس','7 ص – 3 م'],['السبت','9 ص – 1 م'],['الجمعة','مغلق']].map(h=>`<div class="kv"><span>${h[0]}</span><b>${h[1]}</b></div>`).join('')}</div><div class="card">${SOCIAL.map(s=>`<a class="chip" href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a> `).join('')}</div></section>`;
 }
-const scr=()=>ADMIN.find(s=>s.id===S.scr);
-const val=v=>v===true?'<span class="chip ok">فعال</span>':v===false?'<span class="chip rejected">موقوف</span>':v;
-const screenRow=s=>`<button class="card tap" data-a="open" data-v="${s.id}"><div class="row"><span class="tile">${s.id}</span><div class="grow"><b>${s.ar}</b><small>${s.rows.length} سجل</small></div></div></button>`;
-const backBar=(t,s)=>`<div class="bar back"><button data-a="back" aria-label="رجوع">${ic('back')}</button><div class="grow"><h2>${t}</h2>${s?`<small class="mut">${s}</small>`:''}</div></div>`;
-const rowName=r=>{const i=r.findIndex(v=>typeof v==='string'&&v!=='—'&&!/^[\d/ :]+$/.test(v));return i<0?0:i};
-const records=()=>{const s=scr();return s.rows.map((r,n)=>[r,n]).filter(([r])=>!S.q||r.join(' ').includes(S.q)).map(([r,n])=>{const i=rowName(r),rest=r.map((v,j)=>j!==i&&typeof v!=='boolean'&&v!=='—'?v:null).filter(v=>v!==null).slice(0,3).join(' · ');return `<button class="card tap" data-a="rec" data-v="${n}"><div class="row"><div class="grow"><b>${r[i]}</b><small class="one">${rest}</small></div>${typeof r[r.length-1]==='boolean'?val(r[r.length-1]):''}</div></button>`}).join('')||empty('لا توجد نتائج')};
-const found=()=>ADMIN.filter(s=>!S.q||s.ar.includes(S.q)).map(screenRow).join('')||empty('لا توجد شاشة بهذا الاسم');
-function admin(){
- if(S.scr)return backBar(scr().ar,`${scr().id} · ${scr().rows.length} سجل`)+`<section class="sec" style="padding-top:0"><label class="field"><input id="find" data-live="records" placeholder="بحث في السجلات" value="${esc(S.q)}"></label></section><section class="sec stack" id="list">${records()}</section>`;
- if(S.tab==='search')return title('بحث عن شاشة')+`<section class="sec" style="padding-top:0"><label class="field"><input id="find" data-live="found" placeholder="اسم الشاشة" value="${esc(S.q)}"></label></section><section class="sec stack" id="list">${found()}</section>`;
- if(S.grp){const g=GROUPS.find(x=>x[0]===S.grp);return backBar(g[1],g[2])+`<section class="sec stack" style="padding-top:0">${ADMIN.filter(s=>s.g===S.grp).map(screenRow).join('')}</section>`}
- return hero('إدارة البيانات الأساسية')+stats([[ADMIN.length,'شاشة'],[ADMIN.reduce((a,s)=>a+s.rows.length,0),'سجل'],[GROUPS.length,'محطات']])+sec('المحطات',`<div class="stack">${GROUPS.map((g,i)=>`<button class="station" data-a="grp" data-v="${g[0]}"><img src="${img(g[3])}" alt=""><span><small>المحطة ${i+1}</small><b>${g[1]}</b><small>${ADMIN.filter(s=>s.g===g[0]).length} شاشة</small></span></button>`).join('')}</div>`);
-}
-function recordSheet(s){
- const c=scr(),r=s.n<0?null:c.rows[s.n];
- const cur=n=>{const i=c.cols.indexOf(n);return r&&i>=0?r[i]:''};
- return `<h3>${r?'تعديل سجل':'إضافة سجل'}</h3><p class="mut">${c.ar}</p>`+c.fields.map((f,k)=>{const v=cur(f.n),lab=`<span>${f.n}${f.req?' *':''}</span>`,a=`data-f="${k}"`;
-  if(f.t==='sw')return `<label class="field sw"><span>${f.n}</span><input type="checkbox" ${a} ${r?(v!==false?'checked':''):'checked'}></label>`;
-  if(f.t==='sel'||f.t==='multi')return `<label class="field">${lab}<select ${a}><option value="">اختر</option>${[...new Set([...(f.o||[]),v].filter(Boolean))].map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
-  if(f.t==='area')return `<label class="field">${lab}<textarea rows="3" ${a}>${esc(String(v==='—'?'':v))}</textarea></label>`;
-  return `<label class="field">${lab}<input ${a} type="${f.t==='num'?'number':f.t==='time'?'time':f.t==='file'?'file':'text'}" value="${f.t==='file'?'':esc(String(v==='—'?'':v))}"></label>`}).join('')
- +(c.cols.includes('فعال')&&!c.fields.some(f=>f.n==='فعال')?`<label class="field sw"><span>فعال</span><input type="checkbox" id="f-on" ${!r||cur('فعال')!==false?'checked':''}></label>`:'')+`<div class="btns"><button class="btn" data-a="save">حفظ</button></div>`;
-}
-Object.assign(ACT,{
- skip:()=>{if(S.phase!=='splash')return false;S.phase='intro'},next:()=>{if(S.slide<SLIDES.length-1)S.slide++;else ACT.guest()},
- guest:()=>{S.phase='app';S.role='guest';S.tab='home';close()},signin:()=>{S.role=null;S.phase='login'},logout:()=>{ACT.guest();S.scr=S.grp=null},
- login:()=>{S.phase='app';S.role=S.pick;S.tab='home';S.view='a';S.week=1;S.scr=S.grp=null;S.q=''},
- tab:v=>{S.tab=v;S.view='a';S.week=1;S.scr=S.grp=null;S.q=''},
- stage:v=>{S.stage=+v},cat:v=>{S.cat=v},grp:v=>{S.grp=v},open:v=>{S.scr=v;S.q=''},back:()=>{if(S.scr)S.scr=null;else S.grp=null;S.q=''},
- photo:(v,b)=>{S.sheet={t:'photo',p:v,n:b.dataset.t}},rec:v=>{S.sheet={t:'rec',n:+v}},add:()=>{S.sheet={t:'rec',n:-1}},
- save:()=>{const c=scr(),n=S.sheet.n,els=[...document.querySelectorAll('[data-f]')];const miss=els.find(e=>c.fields[e.dataset.f].req&&!e.value.trim());if(miss){miss.focus();toast('أكمل الحقول المطلوبة');return false}
-  const r=n<0?c.cols.map(()=>'—'):c.rows[n].slice();els.forEach(e=>{const i=c.cols.indexOf(c.fields[e.dataset.f].n);if(i>=0&&c.fields[e.dataset.f].t!=='file')r[i]=e.type==='checkbox'?e.checked:esc(e.value.trim())||'—'});
-  const on=$('#f-on');if(on)r[c.cols.indexOf('فعال')]=on.checked;if(n<0)c.rows.unshift(r);else c.rows[n]=r;S.q='';close();toast('تم الحفظ')},
- send:()=>{const f=$('#apply');if(!f.reportValidity())return false;f.reset();toast('اكتمل الطلب. هذه نسخة تجريبية فلم يُرسل.');return false}
-});
-document.addEventListener('input',e=>{const k=e.target.dataset.live;if(!k)return;S.q=e.target.value;$('#list').innerHTML=k==='records'?records():found()});
 setTimeout(()=>{if(S.phase==='splash'){S.phase='intro';render()}},2600);

@@ -126,7 +126,7 @@ summary{cursor:pointer;font-size:13.5px}details small{margin-top:8px}
 .bigshot{width:100%;border-radius:18px;margin-top:10px;display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="juice.css?v=4">
+<link rel="stylesheet" href="juice.css">
 </head>
 <body>
 <aside class="about"><img src="assets/logo.png" alt=""><h1>تطبيق مدارس الأفق</h1><p>نموذج تفاعلي: الزائر، الطالب، ولي الأمر، المعلم، المشرف الأكاديمي، وإدارة المدرسة. البيانات تجريبية.</p></aside>
@@ -212,6 +212,7 @@ function sheet(){
  if(s.t==='profile'){const r=ROLES[S.role];h=`<div class="row"><span class="tile">${r.i}</span><div class="grow"><b>${r.who}</b><small>${r.sub}</small></div></div><div class="btns"><button class="btn out" data-a="logout">تسجيل الخروج</button></div>`}
  if(s.t==='photo')h=`<h3>${s.n}</h3><img class="bigshot" src="assets/${s.p}.jpg" alt="">`;
  if(s.t==='rec')h=recordSheet(s);
+ if(s.t==='form')h=formSheet(s);
  if(s.t==='item'){const i=S.items.find(x=>x.id===s.id),head=`<h3>${i.title}</h3><p class="mut">${i.kind} · ${i.sub} · ${i.klass} · ${i.due}</p>`;
   if(S.role==='teacher'&&i.st==='approved'&&i.kind!=='خطة')h=head+S.marks.map((m,n)=>`<label class="field"><span>${m[0]}</span><input type="number" min="0" max="10" data-mark="${n}" value="${m[1]}" placeholder="الدرجة من 10"></label>`).join('')+`<div class="btns"><button class="btn" data-a="marks">حفظ الدرجات</button></div>`;
   else if(S.role==='student'&&i.kind==='اختبار'&&!i.done)h=head+QUIZ.map((q,n)=>`<p class="q">${n+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-a="ans" data-v="${n}-${j}" ${press(S.answers[n]===j)}>${o}</button>`).join('')}`).join('')+`<div class="btns"><button class="btn" data-a="finish" ${Object.keys(S.answers).length<QUIZ.length?'disabled':''}>إرسال الإجابات</button></div>`;
@@ -224,7 +225,7 @@ function sheet(){
 }
 let last='';
 function render(){
- const v=$('#view'),key=[S.phase,S.slide,S.role,S.tab,S.view,S.week,S.kid,S.klass,S.stage,S.cat,S.grp,S.scr].join(),same=key===last,keep=same?v.scrollTop:0;last=key;
+ const v=$('#view'),key=[S.phase,S.slide,S.role,S.tab,S.view,S.week,S.kid,S.klass,S.stage,S.cat,S.grp,S.scr,S.main].join(),same=key===last,keep=same?v.scrollTop:0;last=key;
  if(S.phase!=='app'){v.innerHTML=S.phase==='splash'?splash():S.phase==='intro'?intro():login();$('#sheetbox').innerHTML='';paintNav();paintFab();v.scrollTop=keep;juice();return}
  const body=S.role==='guest'?guest():S.tab==='inbox'?inbox():S.role==='admin'?admin():S.role==='teacher'?teacher():S.role==='super'?supervisor():family();
  v.innerHTML=`<div class="${same?'':'page'}" style="padding-bottom:${S.role==='teacher'||S.scr?170:100}px">${body}</div>`;v.scrollTop=keep;
@@ -254,7 +255,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 </script>
 <script src="data.js"></script>
 <script src="school.js"></script>
-<script src="juice.js?v=2"></script>
+<script src="admin.js"></script>
+<script src="juice.js"></script>
 <script>render();</script>
 </body>
 </html>

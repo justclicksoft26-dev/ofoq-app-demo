@@ -83,7 +83,7 @@ function paintNav(){
  all('button',box).forEach(b=>{const k=b.dataset.v;S.tab===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');let e=b.querySelector('em');if(!n[k]){e&&e.remove();return}if(!e){e=document.createElement('em');b.append(e)}e.textContent=n[k]});
 }
 function paintFab(){
- const box=$('#fabbox'),label=S.phase!=='app'?'':S.role==='teacher'&&(S.tab==='week'||S.tab==='tasks')?(S.tab==='week'?'تحضير':'جديد'):S.scr?'إضافة':'';
+ const box=$('#fabbox'),label=S.phase!=='app'?'':S.role==='teacher'&&(S.tab==='week'||S.tab==='tasks')?(S.tab==='week'?'تحضير':'جديد'):S.scr&&!fabOff()?'إضافة':'';
  const key=label&&S.role+label;
  if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=label?`<button class="fab" data-a="${S.scr?'add':'new'}">${ic('plus')}<span>${label}</span></button>`:''}
  const f=box.firstElementChild;if(f)f.classList.toggle('open',!!S.sheet);
