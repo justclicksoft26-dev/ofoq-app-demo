@@ -90,7 +90,7 @@ function screenPage(){
  if(S.scr==='6.1')return backBar(s.ar,s.id)+importPage();
  if(S.scr==='2.1'&&S.main!==null){const m=byId('2.1',S.main);if(m)return subsPage(m)}
  if(S.scr==='2.5'&&S.main!==null)return teacherPage(S.main);
- const head=backBar(s.ar,`${s.id} · ${s.id==='6.2'?DB.audit.length:R.rowsOf(DB,s.id).length} سجل`);
+ const head=backBar(s.ar,`${S.lkp?"3.11":s.id} · ${s.id==='6.2'?DB.audit.length:R.rowsOf(DB,s.id).length} سجل`);
  if(S.lkp)return head+`<section class="sec stack"><label class="field"><span>القائمة</span><select data-lk>${R.LOOKUPS.map(k=>`<option value="${k}" ${S.scr===k?'selected':''}>${DB.names[k]}</option>`).join('')}</select></label></section>`+report();
  if(S.scr==='2.5'||S.scr==='2.3'||S.scr==='2.7')return head+extras()+report();
  return head+report()+extras()}
