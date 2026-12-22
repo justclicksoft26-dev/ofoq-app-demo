@@ -100,7 +100,7 @@ function admin(){
  if(S.scr)return screenPage();
  if(S.tab==='search')return title('بحث عن شاشة')+block(`<label class="field"><input data-live="found" placeholder="اسم الشاشة" value="${h(S.q)}"></label>`)+`<section class="sec stack" id="found">${found()}</section>`;
  if(S.grp){const g=GROUPS.find(x=>x[0]===S.grp);return backBar(g[1],g[2])+block(grouped(S.grp))}
- return hero('إدارة البيانات الأساسية')+stats([[SCREENS.length,'شاشة'],[SCREENS.reduce((a,s)=>a+R.rowsOf(DB,s.id).length,DB.audit.length),'سجل'],[GROUPS.length,'محطات']])+sec('المحطات',`<div class="stack">${GROUPS.map((g,i)=>`<button class="station" data-a="grp" data-v="${g[0]}"><img src="${img(g[3])}" alt=""><span><small>المحطة ${i+1}</small><b>${g[1]}</b><small>${SCREENS.filter(s=>s.g===g[0]).length} شاشة</small></span></button>`).join('')}</div>`);
+ return hero('إدارة البيانات الأساسية')+stats([[SCREENS.reduce((a,s)=>a+R.rowsOf(DB,s.id).length,DB.audit.length),'سجل'],[GROUPS.length,'محطات']])+sec('المحطات',`<div class="stack">${GROUPS.map((g,i)=>`<button class="station" data-a="grp" data-v="${g[0]}"><img src="${img(g[3])}" alt=""><span><small>المحطة ${i+1}</small><b>${g[1]}</b></span></button>`).join('')}</div>`);
 }
 
 const err=m=>m?`<small class="no">${m}</small>`:'';
