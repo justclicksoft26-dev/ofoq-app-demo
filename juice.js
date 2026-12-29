@@ -5,7 +5,7 @@ const BTN={signin:'login',login:'login',guest:'compass',next:'arrow',ok:'tick',n
 const SEG={inbox:{a:'mail',b:'bell'},week:{a:'cal',b:'book'},tasks:{a:'task',b:'quiz'}};
 const CATI={all:'grid',sci:'flask',sp:'ball',art:'palette',lib:'book',cls:'board',ev:'star'};
 const STG=['blocks','book','flask','cap'];
-const ROLEI={student:'cap',parent:'family',teacher:'board',super:'shield',admin:'building'};
+const ROLEI={student:'cap',parent:'family',teacher:'board',supervisor:'shield',manager:'star',counselor:'users',admin:'building'};
 const QUICK={school:'info',gallery:'img',apply:'form',contact:'pin'};
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const lead=(b,n)=>{if(n&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ic(n))};
@@ -117,12 +117,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 $('#view').addEventListener('scroll',e=>{const y=e.target.scrollTop,f=$('.fab');if(f)f.classList.toggle('mini',y>40);all('.hero i').forEach((c,i)=>c.style.translate=`0 ${y*(.12+i*.1)}px`);const img=$('.cover>img');if(img)img.style.translate=`0 ${y*.35}px`},{passive:true});
 ['ok','no'].forEach(k=>{const o=ACT[k];if(!o)return;ACT[k]=(v,b)=>{const card=b?.closest('.card');if(!card||calm)return o(v,b);card.animate([{transform:'none',opacity:1},{transform:`translateX(${k==='ok'?-110:110}%) rotate(${k==='ok'?-8:8}deg)`,opacity:0}],{duration:340,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'});setTimeout(()=>{o(v,b);render()},330);return false}});
 let typing;
+function typed(){clearInterval(typing);const i=$('[data-full]');if(!i)return;i.value=i.dataset.full;delete i.dataset.full}
+document.addEventListener('focusin',e=>{if(e.target.matches('input'))typed()});
 function type(){
  const i=$('.login .field input, .page .field input');if(!i||calm)return;
- const full=i.value;let n=0;clearInterval(typing);i.value='';
- typing=setInterval(()=>{i.value=full.slice(0,++n);if(n>=full.length)clearInterval(typing)},45);
+ const full=i.value;let n=0;clearInterval(typing);i.value='';i.dataset.full=full;
+ typing=setInterval(()=>{i.value=full.slice(0,++n);if(n>=full.length)typed()},45);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||calm)return;const a=b.dataset.a;
+ if(a==='login')typed();
  if(a==='pick'||a==='side'||a==='signin')setTimeout(type,30);
  if(a==='photo'){const from=b.getBoundingClientRect();setTimeout(()=>{const img=$('.bigshot'),s=$('.sheet');if(!img)return;s.style.animation='fade .3s both';const go=()=>{const to=img.getBoundingClientRect();if(!to.width||!to.height)return;img.animate([{transformOrigin:'0 0',transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})};img.complete?go():img.onload=go},0)}
 },true);

@@ -141,7 +141,7 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${P[n]}</svg>`;
 const TODAY=new Date(2026,11,10);
 const HIJ=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(TODAY).replace(/\s*هـ$/,'');
 const GRE=new Intl.DateTimeFormat('ar-EG-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(TODAY);
-const ROLES={student:{n:'طالب',i:'ي',who:'يزن العتيبي',sub:'الصف السادس · شعبة أ · فرع الورود'},parent:{n:'ولي أمر',i:'ع',who:'أبو يزن',sub:'ولي أمر يزن وجود'},teacher:{n:'معلم',i:'ر',who:'أ. ريم الحربي',sub:'معلمة العلوم · فرع الورود'},super:{n:'مشرف أكاديمي',i:'خ',who:'أ. خالد المطيري',sub:'المشرف الأكاديمي · فرع الورود'}};
+const ROLES={student:{n:'طالب',i:'ي',who:'يزن العتيبي',sub:'الصف السادس · شعبة أ · فرع الورود'},parent:{n:'ولي أمر',i:'ع',who:'أبو يزن',sub:'ولي أمر يزن وجود'},teacher:{n:'معلم',i:'ر',who:'أ. ريم الحربي',sub:'معلمة العلوم · فرع الورود'},supervisor:{n:'مشرف أكاديمي',i:'خ'},manager:{n:'مدير أكاديمي',i:'ن'},counselor:{n:'مرشد طلابي',i:'د'}};
 const KIDS=[{n:'يزن',c:'السادس أ',img:'middle'},{n:'جود',c:'الثاني ب',img:'primary'}];
 const TABS={student:[['home','الرئيسية','home'],['week','الأسبوع','cal'],['tasks','الواجبات','task'],['inbox','الرسائل','mail']],teacher:[['home','الرئيسية','home'],['week','التحضير','book'],['tasks','الواجبات','task'],['inbox','الرسائل','mail']],super:[['home','الرئيسية','home'],['approve','الموافقات','check'],['inbox','الرسائل','mail']]};
 TABS.parent=TABS.student;
@@ -208,7 +208,7 @@ function inbox(){
 function login(){
  const c=[['building',150,'30%','52px'],['lab',96,'4%','18px'],['kg',84,'70%','22px'],['play',88,'8%','146px'],['grad',100,'66%','132px']];
  const adm=S.pick==='admin';
- return `<div class="page"><div class="seg">${[['0','الأسرة والمعلمين'],['1','دخول الإدارة']].map(x=>`<button data-a="side" data-v="${x[0]}" ${press(adm===(x[0]==='1'))}>${x[1]}</button>`).join('')}</div><div class="collage"><i style="width:90px;height:90px;background:var(--lime);right:22%;top:120px"></i><i style="width:76px;height:76px;background:var(--sky);right:20%;top:22px"></i><i style="width:54px;height:54px;background:var(--gray);right:62%;top:172px"></i>${c.map((x,i)=>`<img src="assets/${x[0]}.jpg" alt="" style="width:${x[1]}px;height:${x[1]}px;right:${x[2]};top:${x[3]};animation-delay:-${i}s">`).join('')}</div><div class="login"><h2>${adm?'لوحة إدارة المدرسة':'مدارس الأفق العالمية'}</h2><p class="mut">حيث يلتقي الانتماء بالمستقبل</p><label class="field"><span>اسم المستخدم</span><input dir="ltr" value="${S.pick}.demo"></label><label class="field"><span>كلمة المرور</span><input type="password" dir="ltr" autocomplete="off" value="12345678"></label>${adm?'':`<p class="mut" style="margin-top:12px">حساب تجريبي</p><div class="roles">${Object.entries(ROLES).filter(x=>x[0]!=='admin').map(([k,r])=>`<button data-a="pick" data-v="${k}" ${press(S.pick===k)}><span class="tile ${k===S.pick?'l':''}">${r.i}</span>${r.n}</button>`).join('')}</div>`}<div class="btns"><button class="btn" data-a="login">${adm?'دخول الإدارة':'دخول'}</button></div><div class="btns"><button class="btn ton" data-a="guest">تصفح كزائر</button></div></div></div>`;
+ return `<div class="page"><div class="seg">${[['0','الأسرة والمعلمين'],['1','دخول الإدارة']].map(x=>`<button data-a="side" data-v="${x[0]}" ${press(adm===(x[0]==='1'))}>${x[1]}</button>`).join('')}</div><div class="collage"><i style="width:90px;height:90px;background:var(--lime);right:22%;top:120px"></i><i style="width:76px;height:76px;background:var(--sky);right:20%;top:22px"></i><i style="width:54px;height:54px;background:var(--gray);right:62%;top:172px"></i>${c.map((x,i)=>`<img src="assets/${x[0]}.jpg" alt="" style="width:${x[1]}px;height:${x[1]}px;right:${x[2]};top:${x[3]};animation-delay:-${i}s">`).join('')}</div><div class="login"><h2>${adm?'لوحة إدارة المدرسة':'مدارس الأفق العالمية'}</h2><p class="mut">حيث يلتقي الانتماء بالمستقبل</p><label class="field"><span>اسم المستخدم</span><input dir="ltr" id="f-user" autocomplete="off" autocapitalize="off" value="${S.pick}"></label><label class="field"><span>كلمة المرور</span><input id="f-pass" type="password" dir="ltr" autocomplete="off" value="Justclick84_"></label>${adm?'':`<p class="mut" style="margin-top:12px">حساب تجريبي</p><div class="roles">${Object.entries(ROLES).filter(x=>x[0]!=='admin').map(([k,r])=>`<button data-a="pick" data-v="${k}" ${press(S.pick===k)}><span class="tile ${k===S.pick?'l':''}">${r.i}</span>${r.n}</button>`).join('')}</div>`}<div class="btns"><button class="btn" data-a="login">${adm?'دخول الإدارة':'دخول'}</button></div><div class="btns"><button class="btn ton" data-a="guest">تصفح كزائر</button></div></div></div>`;
 }
 function sheet(){
  const s=S.sheet;if(!s)return'';
@@ -262,6 +262,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 <script src="school.js"></script>
 <script src="admin.js"></script>
 <script src="juice.js"></script>
-<script>render();</script>
+<script>
+if(location.hash==='#guest'){history.replaceState(null,'',location.pathname+location.search);sessionStorage.removeItem('hz_portal_user');Object.assign(S,{phase:'app',role:'guest',tab:'home'})}
+else if(sessionStorage.getItem('hz_portal_user'))location.replace('portal/index.html');
+render();</script>
 </body>
 </html>

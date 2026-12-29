@@ -174,7 +174,7 @@ const reorder=(v,step)=>{const {key,i}=at(v),l=[...R.subRows(S.sheet.v,key)];[l[
 Object.assign(ACT,{
  skip:()=>{if(S.phase!=='splash')return false;S.phase='intro'},next:()=>{if(S.slide<SLIDES.length-1)S.slide++;else ACT.guest()},
  guest:()=>{S.phase='app';S.role='guest';S.tab='home';close()},signin:()=>{S.role=null;S.phase='login'},logout:()=>{ACT.guest();S.scr=S.grp=S.main=null},
- login:()=>{S.phase='app';S.role=S.pick;S.tab='home';S.view='a';S.week=1;S.scr=S.grp=S.main=null;S.q=''},
+ login:()=>{const u=$('#f-user').value.trim().toLowerCase();if($('#f-pass').value!=='Justclick84_'||!(u==='admin'||ROLES[u])){toast('اسم المستخدم أو كلمة المرور غير صحيحة');return false}if(u!=='admin'){sessionStorage.setItem('hz_portal_user',u);location.replace('portal/index.html');return false}S.phase='app';S.role=u;S.tab='home';S.view='a';S.week=1;S.scr=S.grp=S.main=null;S.q=''},
  tab:v=>{S.tab=v;S.view='a';S.week=1;S.scr=S.grp=S.main=null;S.q=''},
  stage:v=>{S.stage=+v},cat:v=>{S.cat=v},grp:v=>{S.grp=v},open:v=>{S.lkp=v==='3.11';S.scr=S.lkp?R.LOOKUPS[0]:v;S.q='';S.main=null;S.f=null},
  back:()=>{if(S.scr&&S.main!==null)S.main=null;else if(S.scr)S.scr=null;else S.grp=null;S.q='';if(!S.scr)S.f=null},
